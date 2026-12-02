@@ -601,13 +601,6 @@ html.modal-lock,html.modal-lock body{overflow:hidden}
 .auth-terms a{color:var(--ind);text-decoration:underline}
 
 /* Google account picker modal */
-.google-picker{background:var(--surf);border-radius:16px;width:100%;max-width:400px;box-shadow:0 8px 40px rgba(0,0,0,.2);animation:modalIn .2s ease;overflow:hidden}
-.google-picker-hdr{padding:20px 22px 14px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:12px}
-.google-picker-accounts{padding:8px 0}
-.google-account-row{display:flex;align-items:center;gap:12px;padding:12px 22px;cursor:pointer;transition:background .12s}
-.google-account-row:hover{background:var(--surf2)}
-.google-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4285f4,#34a853);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:700;flex-shrink:0}
-.google-picker-footer{padding:14px 22px;border-top:1px solid var(--bdr);display:flex;gap:8px}
 
 /* ── ONBOARDING ── */
 .onboard-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg)}

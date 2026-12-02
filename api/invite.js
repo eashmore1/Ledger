@@ -4,9 +4,13 @@
 // lightweight page with the "Study together. Pass together." cohort card —
 // personalized with the inviter / firm name when present.
 
-const CRAWLER = /facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Slack-ImgProxy|Discordbot|WhatsApp|TelegramBot|Pinterest|redditbot|Applebot|SkypeUriPreview|vkShare|bingbot|Googlebot|Embedly|Iframely|nuzzel|flipboard|qwantify|Bitrix|google-structured-data/i;
+// Link-preview bots only. Search engines (Googlebot, Bingbot, Applebot…) get the
+// same redirect people do: serving them a different page counts as cloaking.
+const CRAWLER = /facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Slack-ImgProxy|Discordbot|WhatsApp|TelegramBot|Pinterest|redditbot|SkypeUriPreview|vkShare|Embedly|Iframely|nuzzel|flipboard|Bitrix/i;
 
 function first(v){ return Array.isArray(v) ? v[0] : v; }
+// Names come from the link itself, so keep them short and plain.
+function name(v){ return String(v || '').replace(/[^\p{L}\p{N} .,'&-]/gu, '').trim().slice(0, 40); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 export default function handler(req, res){
@@ -28,8 +32,8 @@ export default function handler(req, res){
     return;
   }
 
-  const from = first(q.from) || '';
-  const fn = first(q.fn) || '';
+  const from = name(first(q.from));
+  const fn = name(first(q.fn));
   const title = fn ? ('Join ' + fn + ' on Ledger') : 'Study together. Pass together.';
   const desc = (from ? from + ' invited you to study together on Ledger. ' : '')
     + 'Log CPA study hours side by side, keep a group streak alive, and see who is studying right now. Works alongside any review course.';

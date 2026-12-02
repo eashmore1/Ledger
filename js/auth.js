@@ -361,7 +361,7 @@ function renderAuth(){
     </div>
 
     <!-- Google SSO — hidden on native app (Capacitor doesn't support redirect) -->
-    <button class="google-btn" onclick="FIREBASE_ENABLED?signInWithGoogle():openGooglePicker()" id="google-signin-btn">
+    <button class="google-btn" onclick="signInWithGoogle()" id="google-signin-btn">
       <svg class="google-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
         <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
         <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -380,27 +380,7 @@ function renderAuth(){
       ${authMode==='signin'?`Don't have an account? <a href="#" onclick="switchAuthMode('signup');return false">Sign up free →</a>`:`Already have an account? <a href="#" onclick="switchAuthMode('signin');return false">Sign in →</a>`}
     </div>
   </div>
-</div>
-
-<!-- Google Account Picker Overlay -->
-<div class="modal-overlay" id="google-picker-overlay" onclick="if(event.target===this)closeGooglePicker()">
-  <div class="google-picker" onclick="event.stopPropagation()">
-    <div class="google-picker-hdr">
-      <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-      <div>
-        <div style="font-size:14px;font-weight:700">Sign in with Google</div>
-        <div style="font-size:11px;color:var(--mut)">Choose or add an account</div>
-      </div>
-    </div>
-    <div class="google-picker-accounts" id="google-accounts-list">
-      <!-- accounts injected by JS -->
-    </div>
-    <div class="google-picker-footer" id="google-picker-footer">
-      <!-- add account section -->
-    </div>
-  </div>
 </div>`;
-  renderGooglePickerAccounts();
 }
 
 function buildAuthForm(){
@@ -449,82 +429,6 @@ function switchAuthMode(mode){
   if(terms)terms.innerHTML=`By continuing you agree to Ledger's <a href="/terms" target="_blank">Terms</a> and <a href="/privacy" target="_blank">Privacy Policy</a>.<br>${mode==='signin'?`Don't have an account? <a href="#" onclick="switchAuthMode('signup');return false">Sign up free →</a>`:`Already have an account? <a href="#" onclick="switchAuthMode('signin');return false">Sign in →</a>`}`;
 }
 
-// Simulated Google accounts stored in localStorage
-function getGoogleAccounts(){
-  try{const r=localStorage.getItem('pf2:google-accounts');return r?JSON.parse(r):[];}catch{return [];}
-}
-function saveGoogleAccounts(accounts){localStorage.setItem('pf2:google-accounts',JSON.stringify(accounts));}
-
-function renderGooglePickerAccounts(){
-  const accounts=getGoogleAccounts();
-  const list=document.getElementById('google-accounts-list');
-  const footer=document.getElementById('google-picker-footer');
-  if(!list||!footer)return;
-  if(accounts.length){
-    list.innerHTML=accounts.map((a,i)=>`
-    <div class="google-account-row" onclick="selectGoogleAccount(${i})">
-      <div class="google-av">${a.displayName.charAt(0).toUpperCase()}</div>
-      <div>
-        <div style="font-size:13px;font-weight:600">${a.displayName}</div>
-        <div style="font-size:11px;color:var(--mut)">${a.email}</div>
-      </div>
-      <div style="margin-left:auto;font-size:11px;color:var(--ind);font-weight:600">Use →</div>
-    </div>`).join('');
-  } else {
-    list.innerHTML=`<div style="padding:16px 22px;font-size:13px;color:var(--mut)">No saved Google accounts. Add one below.</div>`;
-  }
-  footer.innerHTML=`
-<div style="width:100%">
-  <div style="font-size:12px;font-weight:700;color:var(--sub);margin-bottom:10px">Add a Google account</div>
-  <div style="display:flex;gap:8px;margin-bottom:8px">
-    <input id="g-name-inp" type="text" placeholder="Full name" style="flex:1;padding:8px 11px;background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;font-size:12px;color:var(--txt);outline:none">
-    <input id="g-email-inp" type="email" placeholder="Gmail address" style="flex:1.3;padding:8px 11px;background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;font-size:12px;color:var(--txt);outline:none">
-  </div>
-  <button onclick="addGoogleAccount()" style="width:100%;padding:10px;background:var(--ind);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer">Continue with this account →</button>
-  <div style="font-size:10px;color:var(--mut);text-align:center;margin-top:8px">Ledger simulates Google OAuth — no real Google login occurs.</div>
-</div>`;
-}
-
-function addGoogleAccount(){
-  const name=document.getElementById('g-name-inp')?.value?.trim();
-  const email=document.getElementById('g-email-inp')?.value?.trim();
-  if(!name){showToast('Enter your name','err');return;}
-  if(!email||!email.includes('@')){showToast('Enter a valid email','err');return;}
-  const accounts=getGoogleAccounts();
-  // avoid duplicates
-  if(!accounts.find(a=>a.email===email)){
-    accounts.push({displayName:name,email,googleId:'g_'+Date.now()});
-    saveGoogleAccounts(accounts);
-  }
-  selectGoogleAccountByEmail(email,name);
-}
-
-function selectGoogleAccount(idx){
-  const accounts=getGoogleAccounts();
-  const a=accounts[idx];if(!a)return;
-  selectGoogleAccountByEmail(a.email,a.displayName,a.googleId);
-}
-
-function selectGoogleAccountByEmail(email,displayName,googleId){
-  const uid=googleId||'g_'+Date.now();
-  AUTH={uid,googleId:uid,email,displayName,method:'google',createdAt:Date.now()};
-  saveAuth(AUTH);
-  closeGooglePicker();
-  // Restore this user's saved state (survives signout)
-  S = loadState(AUTH.uid) || null;
-  // Pre-fill onboarding name
-  obData.name=displayName.split(' ')[0]||displayName;
-  showToast(`Signed in as ${displayName} ✓`,'ok');
-  setTimeout(()=>{if(!S){renderOnboarding();}else{renderApp();}},300);
-}
-
-function openGooglePicker(){
-  renderGooglePickerAccounts();
-  document.getElementById('google-picker-overlay')?.classList.add('open');
-  setTimeout(()=>document.getElementById('g-name-inp')?.focus(),80);
-}
-function closeGooglePicker(){document.getElementById('google-picker-overlay')?.classList.remove('open');}
-
 async function handleEmailAuth(){
   const email=document.getElementById('auth-email')?.value?.trim();
   const pass=document.getElementById('auth-pass')?.value?.trim();
@@ -566,25 +470,8 @@ async function handleEmailAuth(){
     return;
   }
 
-  // ── Demo / offline path ─────────────────────────────
-  const displayName=authMode==='signup'?name:(email.split('@')[0]);
-  const accounts=getGoogleAccounts();
-  let existing=accounts.find(a=>a.email===email);
-  if(authMode==='signin'&&!existing){showToast('No account with that email — sign up instead','err');return;}
-  if(authMode==='signup'&&existing){showToast('An account with that email already exists — sign in instead','err');return;}
-  if(authMode==='signup'){
-    accounts.push({displayName,email,googleId:'e_'+Date.now()});
-    saveGoogleAccounts(accounts);
-    existing=accounts[accounts.length-1];
-  }
-  const uid=existing?.googleId||'e_'+Date.now();
-  AUTH={uid,googleId:uid,email,displayName,method:'email',createdAt:Date.now()};
-  saveAuth(AUTH);
-  // Restore this user's saved state (survives signout)
-  S = loadState(AUTH.uid) || null;
-  obData.name=displayName.split(' ')[0]||displayName;
-  showToast(`${authMode==='signup'?'Account created':'Signed in'} as ${displayName} ✓`,'ok');
-  setTimeout(()=>{if(!S){renderOnboarding();}else{renderApp();}},300);
+  // Firebase is required to sign in; there is no offline account system.
+  showToast('Sign-in is unavailable right now. Please try again in a moment.','err');
 }
 
 
