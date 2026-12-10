@@ -578,6 +578,8 @@ function buildSettingsAccount(){
   <button class="btn btn-ghost btn-sm" onclick="closeAppSettings();openEditProfile()">Edit Profile</button>
 </div>
 
+${buildWaitlistCard()}
+
 <div class="section-title">Linked Accounts</div>
 ${buildLinkedAccountsRow('google','Google','#4285f4','G')}
 ${buildLinkedAccountsRow('facebook','Facebook','#1877f2','f')}
@@ -1110,3 +1112,73 @@ function closeMobileMoreSheet(){
   document.querySelectorAll('[data-mnav]').forEach(b=>b.classList.toggle('active',b.dataset.mnav===currentTab));
 }
 
+
+
+// ═══════════════════════════════════════════════
+// OTHER-EXAM WAITLIST — "Studying for something besides the CPA?"
+// Saved on the user's own state (so it never depends on the network) and
+// mirrored to examWaitlist/{uid} so we can see which exams to build next.
+// ═══════════════════════════════════════════════
+const WAITLIST_EXAMS=['CFA','CMA','EA (Enrolled Agent)','Bar exam','NCLEX','MCAT','FE / PE (engineering)','Series 7 / 65 / 66','CIA','Other'];
+function _waitlistList(){ return Array.isArray(S&&S.examWaitlist)?S.examWaitlist:[]; }
+function openExamWaitlist(){
+  document.getElementById('exam-waitlist-modal')?.remove();
+  const mine=_waitlistList();
+  const el=document.createElement('div');
+  el.id='exam-waitlist-modal'; el.className='modal-overlay open'; el.style.zIndex='2100';
+  el.addEventListener('click',e=>{ if(e.target===el) closeExamWaitlist(); });
+  el.innerHTML=`<div class="modal-box" style="max-width:440px" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="wl-title">
+    <div class="modal-hdr"><div class="modal-title" id="wl-title">Studying for another exam?</div><button class="modal-close" aria-label="Close" onclick="closeExamWaitlist()">×</button></div>
+    <div style="font-size:13px;color:var(--sub);line-height:1.55;margin-bottom:14px">Ledger is built for the CPA exam today. Tell us what else you're studying and we'll email you if we build it. The more people pick an exam, the sooner it ships.</div>
+    <div id="wl-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      ${WAITLIST_EXAMS.map(x=>`<button type="button" class="wl-chip${mine.includes(x)?' sel':''}" data-exam="${esc(x)}" aria-pressed="${mine.includes(x)}" onclick="wlToggle(this)">${esc(x)}</button>`).join('')}
+    </div>
+    <div class="form-grp" id="wl-other-wrap" style="display:${mine.some(x=>x.startsWith('Other:'))||mine.includes('Other')?'block':'none'}">
+      <label for="wl-other">Which exam?</label>
+      <input id="wl-other" type="text" maxlength="40" placeholder="e.g. PMP, CPCU, Series 7" value="${esc((mine.find(x=>x.startsWith('Other:'))||'').slice(6).trim())}">
+    </div>
+    <button class="btn btn-primary" style="width:100%" id="wl-save" onclick="saveExamWaitlist()">Join the waitlist</button>
+    <div style="font-size:11px;color:var(--mut);text-align:center;margin-top:10px">We'll only use your email to tell you when your exam is ready.</div>
+  </div>`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.querySelector('.wl-chip')?.focus(),60);
+}
+function closeExamWaitlist(){ document.getElementById('exam-waitlist-modal')?.remove(); }
+function wlToggle(btn){
+  btn.classList.toggle('sel'); btn.setAttribute('aria-pressed',btn.classList.contains('sel'));
+  const other=document.querySelector('#wl-chips .wl-chip[data-exam="Other"]');
+  const wrap=document.getElementById('wl-other-wrap');
+  if(wrap) wrap.style.display=other&&other.classList.contains('sel')?'block':'none';
+  if(btn===other&&other.classList.contains('sel')) setTimeout(()=>document.getElementById('wl-other')?.focus(),50);
+}
+async function _mirrorWaitlist(list){
+  try{
+    if(firebaseDb&&AUTH?.uid){
+      await firebaseDb.collection('examWaitlist').doc(AUTH.uid).set({
+        exams:list, email:String(AUTH.email||'').slice(0,120), createdAt:Date.now()
+      });
+    }
+  }catch(e){ /* kept on the account anyway; the mirror is best-effort */ }
+}
+async function saveExamWaitlist(){
+  const picked=[...document.querySelectorAll('#wl-chips .wl-chip.sel')].map(b=>b.dataset.exam);
+  if(!picked.length){ showToast('Pick at least one exam','err'); return; }
+  const other=safeText((document.getElementById('wl-other')?.value||'').trim()).slice(0,40);
+  const list=picked.map(x=>x==='Other'&&other?('Other: '+other):x);
+  if(picked.includes('Other')&&!other){ showToast('Tell us which exam','err'); document.getElementById('wl-other')?.focus(); return; }
+  const btn=document.getElementById('wl-save'); if(btn){ btn.disabled=true; btn.textContent='Saving…'; }
+  if(S){ S.examWaitlist=list; saveState(); await _mirrorWaitlist(list); }
+  else { window._pendingWaitlist=list; } // still onboarding: applied when the account is created
+  try{ logLedgerEvent('exam_waitlist',{count:list.length}); }catch(e){}
+  closeExamWaitlist();
+  showToast('You\'re on the list. We\'ll email you when it\'s ready.','ok');
+  if(typeof renderAppSettingsSection==='function'&&document.getElementById('wl-settings-card')) renderAppSettingsSection();
+}
+function buildWaitlistCard(){
+  const mine=_waitlistList();
+  return`<div id="wl-settings-card" style="padding:16px;background:var(--surf2);border:1px solid var(--bdr);border-radius:12px;margin-bottom:20px">
+  <div style="font-size:14px;font-weight:700;margin-bottom:3px">Studying for something besides the CPA?</div>
+  <div style="font-size:12px;color:var(--sub);line-height:1.55;margin-bottom:10px">${mine.length?'You\'re on the waitlist for: <strong>'+mine.map(esc).join(', ')+'</strong>.':'Ledger is built for the CPA today. Tell us what else you study and we\'ll build it.'}</div>
+  <button class="btn btn-ghost btn-sm" onclick="openExamWaitlist()">${mine.length?'Change my exams':'Join the waitlist'}</button>
+</div>`;
+}

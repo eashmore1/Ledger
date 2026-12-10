@@ -176,6 +176,7 @@ function renderObStep1(){
   <div style="margin-top:12px;padding:11px 13px;background:var(--surf2);border-radius:9px;font-size:11px;color:var(--mut);line-height:1.65">
     <strong style="color:var(--sub)">How to choose:</strong> Tax path → <strong style="color:var(--tcp)">TCP</strong>. Audit/IT path → <strong style="color:var(--isc)">ISC</strong>. Financial reporting/advisory → <strong style="color:var(--bar)">BAR</strong>. Most Big 4 tax candidates choose TCP (highest pass rate).
   </div>
+  <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--mut)">Studying for a different exam? <a href="#" onclick="openExamWaitlist();return false" style="font-weight:700">Join the waitlist</a></div>
 </div>
 <button class="ob-btn-back btn btn-ghost" onclick="obBack()" style="margin-right:8px">← Back</button>
 <button class="ob-big-btn" style="width:auto;display:inline-block;padding:14px 36px" onclick="obNext()">Continue →</button>`;
@@ -398,6 +399,7 @@ function obFinish(){
     studyIntensity:intensity,hourGoals,
     created:Date.now()
   };
+  if(window._pendingWaitlist){ S.examWaitlist=window._pendingWaitlist; window._pendingWaitlist=null; try{ _mirrorWaitlist(S.examWaitlist); }catch(e){} }
   saveState();
   writeUserProfile();
   ensureFirmCohort(); // join the shared firm cohort club if a firm code was set

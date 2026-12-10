@@ -370,6 +370,19 @@ service cloud.firestore {
          get(room).data.hostUid == request.auth.uid || roomStale(room));
     }
 
+    // ── OTHER-EXAM WAITLIST ────────────────────────────────────────────
+    // One doc per signed-in user listing the exams they want next. Only the
+    // owner can read or write it; the list is read server-side by the owner of
+    // the project (admin SDK / console).
+    match /examWaitlist/{userId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasOnly(['exams','email','createdAt']) &&
+        request.resource.data.exams is list && request.resource.data.exams.size() >= 1 &&
+        request.resource.data.exams.size() <= 12 &&
+        (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 120));
+    }
+
     // ── QUESTION BANK ──────────────────────────────────────────────────
     // Shared, read-only bank of pre-generated practice questions. Populated
     // once by the server-side admin job (firebase-admin bypasses these rules),
