@@ -1,0 +1,128 @@
+{
+ "engine": "files",
+ "voice": "elevenlabs",
+ "total": 27.562,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "L",
+   "scene": "hook",
+   "text": "Hey! Put the phone down!",
+   "file": "assets/audio/el/ledger-slap/hook.wav",
+   "max_pause": 0.3,
+   "screen": "MY TEXTBOOK|JUST SLAPPED|MY PHONE",
+   "lead": 0.5,
+   "voice": "elevenlabs",
+   "start": 0.5,
+   "end": 2.779
+  },
+  {
+   "id": "huh",
+   "who": "S",
+   "scene": "huh",
+   "text": "Did my... textbook just slap my phone?",
+   "file": "assets/audio/el/ledger-slap/huh.wav",
+   "max_pause": 0.3,
+   "gap": 0.45,
+   "voice": "elevenlabs",
+   "start": 3.229,
+   "end": 6.236
+  },
+  {
+   "id": "exam",
+   "who": "L",
+   "scene": "exam",
+   "text": "Your exam is in thirty days. You've scrolled for two hours.",
+   "file": "assets/audio/el/ledger-slap/exam.wav",
+   "max_pause": 0.3,
+   "gap": 0.12,
+   "voice": "elevenlabs",
+   "start": 6.356,
+   "end": 9.815
+  },
+  {
+   "id": "defend",
+   "who": "S",
+   "scene": "defend",
+   "text": "...I was researching.",
+   "file": "assets/audio/el/ledger-slap/defend.wav",
+   "max_pause": 0.3,
+   "gap": 0.22,
+   "voice": "elevenlabs",
+   "start": 10.035,
+   "end": 11.372
+  },
+  {
+   "id": "intro",
+   "who": "L",
+   "scene": "intro",
+   "text": "I'm Ledger. I log your study hours, and your friends can see them.",
+   "file": "assets/audio/el/ledger-slap/intro.wav",
+   "max_pause": 0.3,
+   "gap": 0.1,
+   "voice": "elevenlabs",
+   "start": 11.472,
+   "end": 15.295
+  },
+  {
+   "id": "wait",
+   "who": "S",
+   "scene": "wait",
+   "text": "Wait. They can see me studying?",
+   "file": "assets/audio/el/ledger-slap/wait.wav",
+   "max_pause": 0.3,
+   "gap": 0.22,
+   "voice": "elevenlabs",
+   "start": 15.515,
+   "end": 17.734
+  },
+  {
+   "id": "start",
+   "who": "L",
+   "scene": "start",
+   "text": "Yep. Hit start.",
+   "file": "assets/audio/el/ledger-slap/start.wav",
+   "max_pause": 0.3,
+   "gap": 0.12,
+   "voice": "elevenlabs",
+   "start": 17.854,
+   "end": 18.964
+  },
+  {
+   "id": "fine",
+   "who": "S",
+   "scene": "fine",
+   "text": "Okay. Fine. One session.",
+   "file": "assets/audio/el/ledger-slap/fine.wav",
+   "max_pause": 0.3,
+   "gap": 0.28,
+   "voice": "elevenlabs",
+   "start": 19.244,
+   "end": 22.61
+  },
+  {
+   "id": "brand",
+   "who": "L",
+   "scene": "brand",
+   "text": "Ledger. Study together.",
+   "file": "assets/audio/el/ledger-slap/brand.wav",
+   "max_pause": 0.3,
+   "gap": 0.3,
+   "voice": "elevenlabs",
+   "start": 22.91,
+   "end": 24.457
+  },
+  {
+   "id": "cta",
+   "who": "L",
+   "scene": "cta",
+   "text": "Start free at ledgercpa.app",
+   "file": "assets/audio/el/ledger-slap/cta.wav",
+   "max_pause": 0.3,
+   "gap": 0.22,
+   "voice": "elevenlabs",
+   "start": 24.677,
+   "end": 27.562
+  }
+ ]
+}

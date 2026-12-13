@@ -186,7 +186,7 @@ def main():
         raw = load_clip(ln["file"]) if ln.get("file") else synth(engine, ln.get("say", ln["text"]), v, ln.get("rate", rate))
         audio = squeeze_pauses(trim(raw), max_gap=ln.get("max_pause", 0.25))
         audio = audio / (np.sqrt(np.mean(audio ** 2)) + 1e-9) * 0.08  # even loudness line to line
-        pre = ln.get("gap", gap) if clips else 0.0
+        pre = ln.get("gap", gap) if clips else ln.get("lead", 0.0)
         if pre:
             clips.append(np.zeros(int(pre * SR), np.float32)); t += pre
         clips.append(audio)

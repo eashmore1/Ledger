@@ -19,6 +19,13 @@ Config.setChromiumOpenGlRenderer("swangle");
 
 // Remotion normally downloads its own headless browser from remotion.media.
 // Where that host is blocked (sandboxed cloud sessions), use the preinstalled one.
-const LOCAL_SHELL =
-  "/opt/pw-browsers/chromium_headless_shell-1254/chrome-headless-shell-linux64/chrome-headless-shell";
-if (fs.existsSync(LOCAL_SHELL)) Config.setBrowserExecutable(LOCAL_SHELL);
+const SHELL_DIR = "/opt/pw-browsers";
+const LOCAL_SHELL = fs.existsSync(SHELL_DIR)
+  ? fs.readdirSync(SHELL_DIR)
+      .filter((d) => d.startsWith("chromium_headless_shell-"))
+      .sort()
+      .reverse()
+      .map((d) => `${SHELL_DIR}/${d}/chrome-headless-shell-linux64/chrome-headless-shell`)
+      .find((p) => fs.existsSync(p))
+  : undefined;
+if (LOCAL_SHELL) Config.setBrowserExecutable(LOCAL_SHELL);

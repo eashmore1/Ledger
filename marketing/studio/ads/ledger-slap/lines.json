@@ -1,0 +1,15 @@
+{
+ "_note": "The 'slap' ad: a book mascot slaps a student's phone out of his hand, then introduces Ledger. ElevenLabs eleven_v3: S = Mark (the student), L = Eve (Ledger). 'say' is performed (tags set delivery), 'text' is the caption.",
+ "lines": [
+  {"id": "hook", "who": "L", "text": "Hey! Put the phone down!", "say": "[yelling, furious] Hey! Put the phone DOWN!", "screen": "MY TEXTBOOK|JUST SLAPPED|MY PHONE", "stability": 0.3},
+  {"id": "huh", "who": "S", "text": "Did my... textbook just slap my phone?", "say": "[stunned, quietly] Did my... textbook just slap my phone?"},
+  {"id": "exam", "who": "L", "text": "Your exam is in thirty days. You've scrolled for two hours.", "say": "[deadpan] Your exam is in thirty days. You've been scrolling for two hours."},
+  {"id": "defend", "who": "S", "text": "...I was researching.", "say": "[defensive, mumbling] ...I was researching."},
+  {"id": "intro", "who": "L", "text": "I'm Ledger. I log your study hours, and your friends can see them.", "say": "[unimpressed, then warm] I'm Ledger. I log your study hours, and your friends can see them."},
+  {"id": "wait", "who": "S", "text": "Wait. They can see me studying?", "say": "[curious] Wait... they can see me studying?"},
+  {"id": "start", "who": "L", "text": "Yep. Hit start.", "say": "[proud, hyped] Yep. Hit start."},
+  {"id": "fine", "who": "S", "text": "Okay. Fine. One session.", "say": "[grinning, giving in] Okay. Fine. One session."},
+  {"id": "brand", "who": "L", "text": "Ledger. Study together.", "say": "[proud] Ledger. Study together."},
+  {"id": "cta", "who": "L", "text": "Start free at ledgercpa.app", "say": "Start free at Ledger C P A dot app."}
+ ]
+}

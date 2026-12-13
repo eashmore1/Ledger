@@ -1,0 +1,97 @@
+{
+ "engine": "files",
+ "voice": "elevenlabs",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "L",
+   "scene": "hook",
+   "text": "Hey! Put the phone down!",
+   "file": "assets/audio/el/ledger-slap/hook.wav",
+   "max_pause": 0.3,
+   "screen": "MY TEXTBOOK|JUST SLAPPED|MY PHONE",
+   "lead": 0.5
+  },
+  {
+   "id": "huh",
+   "who": "S",
+   "scene": "huh",
+   "text": "Did my... textbook just slap my phone?",
+   "file": "assets/audio/el/ledger-slap/huh.wav",
+   "max_pause": 0.3,
+   "gap": 0.45
+  },
+  {
+   "id": "exam",
+   "who": "L",
+   "scene": "exam",
+   "text": "Your exam is in thirty days. You've scrolled for two hours.",
+   "file": "assets/audio/el/ledger-slap/exam.wav",
+   "max_pause": 0.3,
+   "gap": 0.12
+  },
+  {
+   "id": "defend",
+   "who": "S",
+   "scene": "defend",
+   "text": "...I was researching.",
+   "file": "assets/audio/el/ledger-slap/defend.wav",
+   "max_pause": 0.3,
+   "gap": 0.22
+  },
+  {
+   "id": "intro",
+   "who": "L",
+   "scene": "intro",
+   "text": "I'm Ledger. I log your study hours, and your friends can see them.",
+   "file": "assets/audio/el/ledger-slap/intro.wav",
+   "max_pause": 0.3,
+   "gap": 0.1
+  },
+  {
+   "id": "wait",
+   "who": "S",
+   "scene": "wait",
+   "text": "Wait. They can see me studying?",
+   "file": "assets/audio/el/ledger-slap/wait.wav",
+   "max_pause": 0.3,
+   "gap": 0.22
+  },
+  {
+   "id": "start",
+   "who": "L",
+   "scene": "start",
+   "text": "Yep. Hit start.",
+   "file": "assets/audio/el/ledger-slap/start.wav",
+   "max_pause": 0.3,
+   "gap": 0.12
+  },
+  {
+   "id": "fine",
+   "who": "S",
+   "scene": "fine",
+   "text": "Okay. Fine. One session.",
+   "file": "assets/audio/el/ledger-slap/fine.wav",
+   "max_pause": 0.3,
+   "gap": 0.28
+  },
+  {
+   "id": "brand",
+   "who": "L",
+   "scene": "brand",
+   "text": "Ledger. Study together.",
+   "file": "assets/audio/el/ledger-slap/brand.wav",
+   "max_pause": 0.3,
+   "gap": 0.3
+  },
+  {
+   "id": "cta",
+   "who": "L",
+   "scene": "cta",
+   "text": "Start free at ledgercpa.app",
+   "file": "assets/audio/el/ledger-slap/cta.wav",
+   "max_pause": 0.3,
+   "gap": 0.22
+  }
+ ]
+}

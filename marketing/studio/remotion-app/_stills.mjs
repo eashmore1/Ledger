@@ -6,7 +6,10 @@ import { renderStill, selectComposition } from "@remotion/renderer";
 import path from "path";
 const [comp, out, ts] = process.argv.slice(2);
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), enableCaching: true });
-const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1254/chrome-headless-shell-linux64/chrome-headless-shell";
+import fs from "fs";
+const SHELL_DIR = "/opt/pw-browsers";
+const browserExecutable = fs.readdirSync(SHELL_DIR).filter((d) => d.startsWith("chromium_headless_shell-")).sort().reverse()
+  .map((d) => `${SHELL_DIR}/${d}/chrome-headless-shell-linux64/chrome-headless-shell`).find((p) => fs.existsSync(p));
 const chromiumOptions = { gl: "swangle" };
 const composition = await selectComposition({ serveUrl, id: comp, browserExecutable, chromiumOptions, inputProps: {} });
 for (const t of ts.split(",").map(Number)) {

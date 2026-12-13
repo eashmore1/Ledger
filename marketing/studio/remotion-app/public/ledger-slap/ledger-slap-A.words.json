@@ -1,0 +1,549 @@
+{
+ "engine": "sphinx",
+ "audio": "ledger-slap-A.wav",
+ "total_ms": 27562,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "L",
+   "scene": "hook",
+   "text": "Hey! Put the phone down!",
+   "file": "assets/audio/el/ledger-slap/hook.wav",
+   "max_pause": 0.3,
+   "screen": "MY TEXTBOOK|JUST SLAPPED|MY PHONE",
+   "lead": 0.5,
+   "voice": "elevenlabs",
+   "start": 0.5,
+   "end": 2.779
+  },
+  {
+   "id": "huh",
+   "who": "S",
+   "scene": "huh",
+   "text": "Did my... textbook just slap my phone?",
+   "file": "assets/audio/el/ledger-slap/huh.wav",
+   "max_pause": 0.3,
+   "gap": 0.45,
+   "voice": "elevenlabs",
+   "start": 3.229,
+   "end": 6.236
+  },
+  {
+   "id": "exam",
+   "who": "L",
+   "scene": "exam",
+   "text": "Your exam is in thirty days. You've scrolled for two hours.",
+   "file": "assets/audio/el/ledger-slap/exam.wav",
+   "max_pause": 0.3,
+   "gap": 0.12,
+   "voice": "elevenlabs",
+   "start": 6.356,
+   "end": 9.815
+  },
+  {
+   "id": "defend",
+   "who": "S",
+   "scene": "defend",
+   "text": "...I was researching.",
+   "file": "assets/audio/el/ledger-slap/defend.wav",
+   "max_pause": 0.3,
+   "gap": 0.22,
+   "voice": "elevenlabs",
+   "start": 10.035,
+   "end": 11.372
+  },
+  {
+   "id": "intro",
+   "who": "L",
+   "scene": "intro",
+   "text": "I'm Ledger. I log your study hours, and your friends can see them.",
+   "file": "assets/audio/el/ledger-slap/intro.wav",
+   "max_pause": 0.3,
+   "gap": 0.1,
+   "voice": "elevenlabs",
+   "start": 11.472,
+   "end": 15.295
+  },
+  {
+   "id": "wait",
+   "who": "S",
+   "scene": "wait",
+   "text": "Wait. They can see me studying?",
+   "file": "assets/audio/el/ledger-slap/wait.wav",
+   "max_pause": 0.3,
+   "gap": 0.22,
+   "voice": "elevenlabs",
+   "start": 15.515,
+   "end": 17.734
+  },
+  {
+   "id": "start",
+   "who": "L",
+   "scene": "start",
+   "text": "Yep. Hit start.",
+   "file": "assets/audio/el/ledger-slap/start.wav",
+   "max_pause": 0.3,
+   "gap": 0.12,
+   "voice": "elevenlabs",
+   "start": 17.854,
+   "end": 18.964
+  },
+  {
+   "id": "fine",
+   "who": "S",
+   "scene": "fine",
+   "text": "Okay. Fine. One session.",
+   "file": "assets/audio/el/ledger-slap/fine.wav",
+   "max_pause": 0.3,
+   "gap": 0.28,
+   "voice": "elevenlabs",
+   "start": 19.244,
+   "end": 22.61
+  },
+  {
+   "id": "brand",
+   "who": "L",
+   "scene": "brand",
+   "text": "Ledger. Study together.",
+   "file": "assets/audio/el/ledger-slap/brand.wav",
+   "max_pause": 0.3,
+   "gap": 0.3,
+   "voice": "elevenlabs",
+   "start": 22.91,
+   "end": 24.457
+  },
+  {
+   "id": "cta",
+   "who": "L",
+   "scene": "cta",
+   "text": "Start free at ledgercpa.app",
+   "file": "assets/audio/el/ledger-slap/cta.wav",
+   "max_pause": 0.3,
+   "gap": 0.22,
+   "voice": "elevenlabs",
+   "start": 24.677,
+   "end": 27.562
+  }
+ ],
+ "words": [
+  {
+   "word": "Hey!",
+   "start_ms": 530,
+   "end_ms": 900,
+   "line": "hook"
+  },
+  {
+   "word": "Put",
+   "start_ms": 1080,
+   "end_ms": 1410,
+   "line": "hook"
+  },
+  {
+   "word": "the",
+   "start_ms": 1410,
+   "end_ms": 1500,
+   "line": "hook"
+  },
+  {
+   "word": "phone",
+   "start_ms": 1500,
+   "end_ms": 2020,
+   "line": "hook"
+  },
+  {
+   "word": "down!",
+   "start_ms": 2210,
+   "end_ms": 2750,
+   "line": "hook"
+  },
+  {
+   "word": "Did",
+   "start_ms": 3239,
+   "end_ms": 3399,
+   "line": "huh"
+  },
+  {
+   "word": "my...",
+   "start_ms": 3399,
+   "end_ms": 3739,
+   "line": "huh"
+  },
+  {
+   "word": "textbook",
+   "start_ms": 3969,
+   "end_ms": 4589,
+   "line": "huh"
+  },
+  {
+   "word": "just",
+   "start_ms": 4589,
+   "end_ms": 4919,
+   "line": "huh"
+  },
+  {
+   "word": "slap",
+   "start_ms": 4919,
+   "end_ms": 5509,
+   "line": "huh"
+  },
+  {
+   "word": "my",
+   "start_ms": 5509,
+   "end_ms": 5699,
+   "line": "huh"
+  },
+  {
+   "word": "phone?",
+   "start_ms": 5699,
+   "end_ms": 6209,
+   "line": "huh"
+  },
+  {
+   "word": "Your",
+   "start_ms": 6366,
+   "end_ms": 6576,
+   "line": "exam"
+  },
+  {
+   "word": "exam",
+   "start_ms": 6576,
+   "end_ms": 6956,
+   "line": "exam"
+  },
+  {
+   "word": "is",
+   "start_ms": 6956,
+   "end_ms": 7086,
+   "line": "exam"
+  },
+  {
+   "word": "in",
+   "start_ms": 7086,
+   "end_ms": 7206,
+   "line": "exam"
+  },
+  {
+   "word": "thirty",
+   "start_ms": 7206,
+   "end_ms": 7496,
+   "line": "exam"
+  },
+  {
+   "word": "days.",
+   "start_ms": 7496,
+   "end_ms": 7996,
+   "line": "exam"
+  },
+  {
+   "word": "You've",
+   "start_ms": 8196,
+   "end_ms": 8366,
+   "line": "exam"
+  },
+  {
+   "word": "scrolled",
+   "start_ms": 8474,
+   "end_ms": 9038,
+   "line": "exam"
+  },
+  {
+   "word": "for",
+   "start_ms": 8666,
+   "end_ms": 9076,
+   "line": "exam"
+  },
+  {
+   "word": "two",
+   "start_ms": 9076,
+   "end_ms": 9316,
+   "line": "exam"
+  },
+  {
+   "word": "hours.",
+   "start_ms": 9316,
+   "end_ms": 9796,
+   "line": "exam"
+  },
+  {
+   "word": "...I",
+   "start_ms": 10065,
+   "end_ms": 10165,
+   "line": "defend"
+  },
+  {
+   "word": "was",
+   "start_ms": 10165,
+   "end_ms": 10585,
+   "line": "defend"
+  },
+  {
+   "word": "researching.",
+   "start_ms": 10585,
+   "end_ms": 11345,
+   "line": "defend"
+  },
+  {
+   "word": "I'm",
+   "start_ms": 11482,
+   "end_ms": 11862,
+   "line": "intro"
+  },
+  {
+   "word": "Ledger.",
+   "start_ms": 11862,
+   "end_ms": 12522,
+   "line": "intro"
+  },
+  {
+   "word": "I",
+   "start_ms": 12732,
+   "end_ms": 12842,
+   "line": "intro"
+  },
+  {
+   "word": "log",
+   "start_ms": 12842,
+   "end_ms": 13142,
+   "line": "intro"
+  },
+  {
+   "word": "your",
+   "start_ms": 13142,
+   "end_ms": 13242,
+   "line": "intro"
+  },
+  {
+   "word": "study",
+   "start_ms": 13242,
+   "end_ms": 13612,
+   "line": "intro"
+  },
+  {
+   "word": "hours,",
+   "start_ms": 13612,
+   "end_ms": 14062,
+   "line": "intro"
+  },
+  {
+   "word": "and",
+   "start_ms": 14062,
+   "end_ms": 14212,
+   "line": "intro"
+  },
+  {
+   "word": "your",
+   "start_ms": 14212,
+   "end_ms": 14302,
+   "line": "intro"
+  },
+  {
+   "word": "friends",
+   "start_ms": 14302,
+   "end_ms": 14682,
+   "line": "intro"
+  },
+  {
+   "word": "can",
+   "start_ms": 14682,
+   "end_ms": 14842,
+   "line": "intro"
+  },
+  {
+   "word": "see",
+   "start_ms": 14842,
+   "end_ms": 15062,
+   "line": "intro"
+  },
+  {
+   "word": "them.",
+   "start_ms": 15062,
+   "end_ms": 15272,
+   "line": "intro"
+  },
+  {
+   "word": "Wait.",
+   "start_ms": 15525,
+   "end_ms": 16285,
+   "line": "wait"
+  },
+  {
+   "word": "They",
+   "start_ms": 16285,
+   "end_ms": 16445,
+   "line": "wait"
+  },
+  {
+   "word": "can",
+   "start_ms": 16445,
+   "end_ms": 16605,
+   "line": "wait"
+  },
+  {
+   "word": "see",
+   "start_ms": 16605,
+   "end_ms": 16915,
+   "line": "wait"
+  },
+  {
+   "word": "me",
+   "start_ms": 16915,
+   "end_ms": 17085,
+   "line": "wait"
+  },
+  {
+   "word": "studying?",
+   "start_ms": 17085,
+   "end_ms": 17705,
+   "line": "wait"
+  },
+  {
+   "word": "Yep.",
+   "start_ms": 17864,
+   "end_ms": 18094,
+   "line": "start"
+  },
+  {
+   "word": "Hit",
+   "start_ms": 18424,
+   "end_ms": 18624,
+   "line": "start"
+  },
+  {
+   "word": "start.",
+   "start_ms": 18624,
+   "end_ms": 18944,
+   "line": "start"
+  },
+  {
+   "word": "Okay.",
+   "start_ms": 19624,
+   "end_ms": 20154,
+   "line": "fine"
+  },
+  {
+   "word": "Fine.",
+   "start_ms": 20154,
+   "end_ms": 20964,
+   "line": "fine"
+  },
+  {
+   "word": "One",
+   "start_ms": 20964,
+   "end_ms": 21514,
+   "line": "fine"
+  },
+  {
+   "word": "session.",
+   "start_ms": 21514,
+   "end_ms": 22054,
+   "line": "fine"
+  },
+  {
+   "word": "Ledger.",
+   "start_ms": 22920,
+   "end_ms": 23470,
+   "line": "brand"
+  },
+  {
+   "word": "Study",
+   "start_ms": 23590,
+   "end_ms": 23970,
+   "line": "brand"
+  },
+  {
+   "word": "together.",
+   "start_ms": 23970,
+   "end_ms": 24430,
+   "line": "brand"
+  },
+  {
+   "word": "Start",
+   "start_ms": 24687,
+   "end_ms": 25047,
+   "line": "cta"
+  },
+  {
+   "word": "free",
+   "start_ms": 25047,
+   "end_ms": 25377,
+   "line": "cta"
+  },
+  {
+   "word": "at",
+   "start_ms": 25377,
+   "end_ms": 25577,
+   "line": "cta"
+  },
+  {
+   "word": "ledgercpa.app",
+   "start_ms": 25577,
+   "end_ms": 26787,
+   "line": "cta"
+  }
+ ],
+ "check": {
+  "match": 0.721,
+  "lines": [
+   {
+    "line": "hook",
+    "script": "hey put the phone down",
+    "heard_as": "hey put the phone and they don't",
+    "match": 0.67
+   },
+   {
+    "line": "huh",
+    "script": "did my textbook just slap my phone",
+    "heard_as": "did my textbook just slap my phone",
+    "match": 1.0
+   },
+   {
+    "line": "exam",
+    "script": "your exam is in thirty days you've scrolled for two hours",
+    "heard_as": "your exam is in thirty days you been scrolling for two hours",
+    "match": 0.78
+   },
+   {
+    "line": "defend",
+    "script": "i was researching",
+    "heard_as": "i was researching",
+    "match": 1.0
+   },
+   {
+    "line": "intro",
+    "script": "i'm ledger i log your study hours and your friends can see them",
+    "heard_as": "i am ledger i like yours any hours in your friends can see that",
+    "match": 0.52
+   },
+   {
+    "line": "wait",
+    "script": "wait they can see me studying",
+    "heard_as": "wait they can see me studying",
+    "match": 1.0
+   },
+   {
+    "line": "start",
+    "script": "yep hit start",
+    "heard_as": "yeah the head start",
+    "match": 0.29
+   },
+   {
+    "line": "fine",
+    "script": "okay fine one session",
+    "heard_as": "okay fine want session",
+    "match": 0.75
+   },
+   {
+    "line": "brand",
+    "script": "ledger study together",
+    "heard_as": "ledger study together",
+    "match": 1.0
+   },
+   {
+    "line": "cta",
+    "script": "start free at ledgercpa dot app",
+    "heard_as": "start free at ledger easy be yanked out that",
+    "match": 0.4
+   }
+  ]
+ }
+}
