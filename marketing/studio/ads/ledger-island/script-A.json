@@ -1,0 +1,88 @@
+{
+ "engine": "files",
+ "voice": "elevenlabs",
+ "lines": [
+  {
+   "id": "hook",
+   "who": "S",
+   "scene": "hook",
+   "text": "Day ninety-four of studying alone.",
+   "file": "assets/audio/el/ledger-island/hook.wav",
+   "max_pause": 0.3,
+   "screen": "DAY 94 OF STUDYING|FOR THE CPA|ALONE",
+   "lead": 0.12
+  },
+  {
+   "id": "coco",
+   "who": "S",
+   "scene": "coco",
+   "text": "Okay, Coconut. Partnership basis. One more time.",
+   "file": "assets/audio/el/ledger-island/coco.wav",
+   "max_pause": 0.3,
+   "gap": 0.22
+  },
+  {
+   "id": "say",
+   "who": "S",
+   "scene": "say",
+   "text": "Say something! ANYTHING!",
+   "file": "assets/audio/el/ledger-island/say.wav",
+   "max_pause": 0.3,
+   "gap": 0.3
+  },
+  {
+   "id": "ping",
+   "who": "L",
+   "scene": "ping",
+   "text": "Hi! Sarah is studying FAR right now. So are Jordan and Priya.",
+   "file": "assets/audio/el/ledger-island/ping.wav",
+   "max_pause": 0.3,
+   "gap": 0.65
+  },
+  {
+   "id": "what",
+   "who": "S",
+   "scene": "what",
+   "text": "...There are other people?!",
+   "file": "assets/audio/el/ledger-island/what.wav",
+   "max_pause": 0.3,
+   "gap": 0.22
+  },
+  {
+   "id": "start",
+   "who": "L",
+   "scene": "start",
+   "text": "Yep. Hit start, and they'll see you too.",
+   "file": "assets/audio/el/ledger-island/start.wav",
+   "max_pause": 0.3,
+   "gap": 0.15
+  },
+  {
+   "id": "saved",
+   "who": "S",
+   "scene": "saved",
+   "text": "I'm saved!",
+   "file": "assets/audio/el/ledger-island/saved.wav",
+   "max_pause": 0.3,
+   "gap": 0.22
+  },
+  {
+   "id": "brand",
+   "who": "L",
+   "scene": "brand",
+   "text": "Ledger. Study together.",
+   "file": "assets/audio/el/ledger-island/brand.wav",
+   "max_pause": 0.3,
+   "gap": 0.45
+  },
+  {
+   "id": "cta",
+   "who": "L",
+   "scene": "cta",
+   "text": "Start free at ledgercpa.app",
+   "file": "assets/audio/el/ledger-island/cta.wav",
+   "max_pause": 0.3,
+   "gap": 0.22
+  }
+ ]
+}

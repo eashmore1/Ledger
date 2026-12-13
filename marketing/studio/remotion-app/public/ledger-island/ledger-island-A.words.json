@@ -1,0 +1,465 @@
+{
+ "engine": "sphinx",
+ "audio": "ledger-island-A.wav",
+ "total_ms": 24228,
+ "lines": [
+  {
+   "id": "hook",
+   "who": "S",
+   "scene": "hook",
+   "text": "Day ninety-four of studying alone.",
+   "file": "assets/audio/el/ledger-island/hook.wav",
+   "max_pause": 0.3,
+   "screen": "DAY 94 OF STUDYING|FOR THE CPA|ALONE",
+   "lead": 0.12,
+   "voice": "elevenlabs",
+   "start": 0.12,
+   "end": 2.807
+  },
+  {
+   "id": "coco",
+   "who": "S",
+   "scene": "coco",
+   "text": "Okay, Coconut. Partnership basis. One more time.",
+   "file": "assets/audio/el/ledger-island/coco.wav",
+   "max_pause": 0.3,
+   "gap": 0.22,
+   "voice": "elevenlabs",
+   "start": 3.027,
+   "end": 6.277
+  },
+  {
+   "id": "say",
+   "who": "S",
+   "scene": "say",
+   "text": "Say something! ANYTHING!",
+   "file": "assets/audio/el/ledger-island/say.wav",
+   "max_pause": 0.3,
+   "gap": 0.3,
+   "voice": "elevenlabs",
+   "start": 6.577,
+   "end": 8.736
+  },
+  {
+   "id": "ping",
+   "who": "L",
+   "scene": "ping",
+   "text": "Hi! Sarah is studying FAR right now. So are Jordan and Priya.",
+   "file": "assets/audio/el/ledger-island/ping.wav",
+   "max_pause": 0.3,
+   "gap": 0.65,
+   "voice": "elevenlabs",
+   "start": 9.386,
+   "end": 13.406
+  },
+  {
+   "id": "what",
+   "who": "S",
+   "scene": "what",
+   "text": "...There are other people?!",
+   "file": "assets/audio/el/ledger-island/what.wav",
+   "max_pause": 0.3,
+   "gap": 0.22,
+   "voice": "elevenlabs",
+   "start": 13.627,
+   "end": 14.646
+  },
+  {
+   "id": "start",
+   "who": "L",
+   "scene": "start",
+   "text": "Yep. Hit start, and they'll see you too.",
+   "file": "assets/audio/el/ledger-island/start.wav",
+   "max_pause": 0.3,
+   "gap": 0.15,
+   "voice": "elevenlabs",
+   "start": 14.796,
+   "end": 17.157
+  },
+  {
+   "id": "saved",
+   "who": "S",
+   "scene": "saved",
+   "text": "I'm saved!",
+   "file": "assets/audio/el/ledger-island/saved.wav",
+   "max_pause": 0.3,
+   "gap": 0.22,
+   "voice": "elevenlabs",
+   "start": 17.377,
+   "end": 18.767
+  },
+  {
+   "id": "brand",
+   "who": "L",
+   "scene": "brand",
+   "text": "Ledger. Study together.",
+   "file": "assets/audio/el/ledger-island/brand.wav",
+   "max_pause": 0.3,
+   "gap": 0.45,
+   "voice": "elevenlabs",
+   "start": 19.217,
+   "end": 21.278
+  },
+  {
+   "id": "cta",
+   "who": "L",
+   "scene": "cta",
+   "text": "Start free at ledgercpa.app",
+   "file": "assets/audio/el/ledger-island/cta.wav",
+   "max_pause": 0.3,
+   "gap": 0.22,
+   "voice": "elevenlabs",
+   "start": 21.498,
+   "end": 24.228
+  }
+ ],
+ "words": [
+  {
+   "word": "Day",
+   "start_ms": 70,
+   "end_ms": 390,
+   "line": "hook"
+  },
+  {
+   "word": "ninety-four",
+   "start_ms": 398,
+   "end_ms": 1325,
+   "line": "hook"
+  },
+  {
+   "word": "of",
+   "start_ms": 390,
+   "end_ms": 450,
+   "line": "hook"
+  },
+  {
+   "word": "studying",
+   "start_ms": 450,
+   "end_ms": 690,
+   "line": "hook"
+  },
+  {
+   "word": "alone.",
+   "start_ms": 750,
+   "end_ms": 1140,
+   "line": "hook"
+  },
+  {
+   "word": "Okay,",
+   "start_ms": 3027,
+   "end_ms": 3327,
+   "line": "coco"
+  },
+  {
+   "word": "Coconut.",
+   "start_ms": 3327,
+   "end_ms": 4027,
+   "line": "coco"
+  },
+  {
+   "word": "Partnership",
+   "start_ms": 4027,
+   "end_ms": 4627,
+   "line": "coco"
+  },
+  {
+   "word": "basis.",
+   "start_ms": 4627,
+   "end_ms": 5217,
+   "line": "coco"
+  },
+  {
+   "word": "One",
+   "start_ms": 5397,
+   "end_ms": 5617,
+   "line": "coco"
+  },
+  {
+   "word": "more",
+   "start_ms": 5617,
+   "end_ms": 5797,
+   "line": "coco"
+  },
+  {
+   "word": "time.",
+   "start_ms": 5797,
+   "end_ms": 6247,
+   "line": "coco"
+  },
+  {
+   "word": "Say",
+   "start_ms": 6577,
+   "end_ms": 6901,
+   "line": "say"
+  },
+  {
+   "word": "something!",
+   "start_ms": 6901,
+   "end_ms": 7872,
+   "line": "say"
+  },
+  {
+   "word": "ANYTHING!",
+   "start_ms": 7872,
+   "end_ms": 8736,
+   "line": "say"
+  },
+  {
+   "word": "Hi!",
+   "start_ms": 9416,
+   "end_ms": 9966,
+   "line": "ping"
+  },
+  {
+   "word": "Sarah",
+   "start_ms": 10086,
+   "end_ms": 10466,
+   "line": "ping"
+  },
+  {
+   "word": "is",
+   "start_ms": 10466,
+   "end_ms": 10626,
+   "line": "ping"
+  },
+  {
+   "word": "studying",
+   "start_ms": 10626,
+   "end_ms": 11036,
+   "line": "ping"
+  },
+  {
+   "word": "FAR",
+   "start_ms": 11036,
+   "end_ms": 11416,
+   "line": "ping"
+  },
+  {
+   "word": "right",
+   "start_ms": 11416,
+   "end_ms": 11636,
+   "line": "ping"
+  },
+  {
+   "word": "now.",
+   "start_ms": 11636,
+   "end_ms": 11956,
+   "line": "ping"
+  },
+  {
+   "word": "So",
+   "start_ms": 12096,
+   "end_ms": 12346,
+   "line": "ping"
+  },
+  {
+   "word": "are",
+   "start_ms": 12346,
+   "end_ms": 12406,
+   "line": "ping"
+  },
+  {
+   "word": "Jordan",
+   "start_ms": 12406,
+   "end_ms": 12786,
+   "line": "ping"
+  },
+  {
+   "word": "and",
+   "start_ms": 12786,
+   "end_ms": 12976,
+   "line": "ping"
+  },
+  {
+   "word": "Priya.",
+   "start_ms": 13004,
+   "end_ms": 13406,
+   "line": "ping"
+  },
+  {
+   "word": "...There",
+   "start_ms": 13637,
+   "end_ms": 13817,
+   "line": "what"
+  },
+  {
+   "word": "are",
+   "start_ms": 13817,
+   "end_ms": 13937,
+   "line": "what"
+  },
+  {
+   "word": "other",
+   "start_ms": 13937,
+   "end_ms": 14127,
+   "line": "what"
+  },
+  {
+   "word": "people?!",
+   "start_ms": 14127,
+   "end_ms": 14617,
+   "line": "what"
+  },
+  {
+   "word": "Yep.",
+   "start_ms": 14806,
+   "end_ms": 15306,
+   "line": "start"
+  },
+  {
+   "word": "Hit",
+   "start_ms": 15306,
+   "end_ms": 15466,
+   "line": "start"
+  },
+  {
+   "word": "start,",
+   "start_ms": 15466,
+   "end_ms": 15856,
+   "line": "start"
+  },
+  {
+   "word": "and",
+   "start_ms": 15856,
+   "end_ms": 16226,
+   "line": "start"
+  },
+  {
+   "word": "they'll",
+   "start_ms": 16226,
+   "end_ms": 16416,
+   "line": "start"
+  },
+  {
+   "word": "see",
+   "start_ms": 16416,
+   "end_ms": 16656,
+   "line": "start"
+  },
+  {
+   "word": "you",
+   "start_ms": 16656,
+   "end_ms": 16776,
+   "line": "start"
+  },
+  {
+   "word": "too.",
+   "start_ms": 16776,
+   "end_ms": 17136,
+   "line": "start"
+  },
+  {
+   "word": "I'm",
+   "start_ms": 17397,
+   "end_ms": 17787,
+   "line": "saved"
+  },
+  {
+   "word": "saved!",
+   "start_ms": 17787,
+   "end_ms": 18747,
+   "line": "saved"
+  },
+  {
+   "word": "Ledger.",
+   "start_ms": 19277,
+   "end_ms": 19907,
+   "line": "brand"
+  },
+  {
+   "word": "Study",
+   "start_ms": 20337,
+   "end_ms": 20737,
+   "line": "brand"
+  },
+  {
+   "word": "together.",
+   "start_ms": 20737,
+   "end_ms": 21207,
+   "line": "brand"
+  },
+  {
+   "word": "Start",
+   "start_ms": 21528,
+   "end_ms": 21818,
+   "line": "cta"
+  },
+  {
+   "word": "free",
+   "start_ms": 21818,
+   "end_ms": 22148,
+   "line": "cta"
+  },
+  {
+   "word": "at",
+   "start_ms": 22148,
+   "end_ms": 22358,
+   "line": "cta"
+  },
+  {
+   "word": "ledgercpa.app",
+   "start_ms": 23428,
+   "end_ms": 24028,
+   "line": "cta"
+  }
+ ],
+ "check": {
+  "match": 0.547,
+  "lines": [
+   {
+    "line": "hook",
+    "script": "day ninetyfour of studying alone",
+    "heard_as": "they ninety four of studying alone",
+    "match": 0.55
+   },
+   {
+    "line": "coco",
+    "script": "okay coconut partnership basis one more time",
+    "heard_as": "okay coconut participate this one more time",
+    "match": 0.71
+   },
+   {
+    "line": "say",
+    "script": "say something a n y t h i n g",
+    "heard_as": "so something good thing",
+    "match": 0.14
+   },
+   {
+    "line": "ping",
+    "script": "hi sarah is studying far right now so are jordan and priya",
+    "heard_as": "hi sarah is studying far right now so in jordan in korea",
+    "match": 0.75
+   },
+   {
+    "line": "what",
+    "script": "there are other people",
+    "heard_as": "there are other people",
+    "match": 1.0
+   },
+   {
+    "line": "start",
+    "script": "yep hit start and they'll see you too",
+    "heard_as": "yeah head start and they'll see you to",
+    "match": 0.62
+   },
+   {
+    "line": "saved",
+    "script": "i'm saved",
+    "heard_as": "i was a",
+    "match": 0.0
+   },
+   {
+    "line": "brand",
+    "script": "ledger study together",
+    "heard_as": "let jerry study together",
+    "match": 0.57
+   },
+   {
+    "line": "cta",
+    "script": "start free at ledgercpa dot app",
+    "heard_as": "star free and ledger c d eight dot app",
+    "match": 0.4
+   }
+  ]
+ }
+}

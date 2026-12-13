@@ -4,6 +4,7 @@ import { StoryAd, StoryAdProps, storyDuration } from "./ledger3d/StoryAd";
 import { HusAd, HusAdProps, husDuration } from "./ledger3d/HusAd";
 import { ScrollAd, ScrollAdProps, scrollDuration } from "./ledger3d/ScrollAd";
 import { SlapAd, SlapAdProps, slapDuration } from "./ledger3d/SlapAd";
+import { IslandAd, IslandAdProps, islandDuration } from "./island/IslandAd";
 import { HussAd, HussAdProps, hussDuration } from "./ledger3d/HussAd";
 
 const FPS = 30;
@@ -34,6 +35,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="LedgerSlap-A" component={SlapAd} fps={FPS} width={1080} height={1920} durationInFrames={930}
       defaultProps={{ variant: "A", withAudio: true } as SlapAdProps}
       calculateMetadata={({ props }: { props: SlapAdProps }) => ({ durationInFrames: slapDuration(props.variant, FPS) })} />
+    <Composition id="LedgerIsland-A" component={IslandAd} fps={FPS} width={1080} height={1920} durationInFrames={800}
+      defaultProps={{ withAudio: true } as IslandAdProps}
+      calculateMetadata={() => ({ durationInFrames: islandDuration(FPS) })} />
     {/* Meme cut: "huss huss huss / while they're out partying" */}
     {(["A", "B", "C"] as const).map((v) => (
       <Composition key={`hs${v}`} id={`LedgerHuss-${v}`} component={HussAd} fps={FPS} width={1080} height={1920} durationInFrames={510}

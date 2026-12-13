@@ -1,0 +1,15 @@
+{
+ "_note": "The island ad: a castaway has been studying for the CPA alone for 94 days. A phone washes ashore. ElevenLabs eleven_v3: S = Michael Mouse (the castaway, comic), L = Ember (Ledger, upbeat). 'say' is performed (tags set delivery), 'text' is the caption.",
+ "el_voices": {"S": "dfZGXKiIzjizWtJ0NgPy", "L": "WtA85syCrJwasGeHGH2p"},
+ "lines": [
+  {"id": "hook", "who": "S", "text": "Day ninety-four of studying alone.", "say": "[hoarse, exhausted, losing it] Day ninety-four. Of studying alone.", "screen": "DAY 94 OF STUDYING|FOR THE CPA|ALONE", "stability": 0.3},
+  {"id": "coco", "who": "S", "text": "Okay, Coconut. Partnership basis. One more time.", "say": "[to a coconut, calm but unraveling] Okay, Coconut. Partnership basis. One more time.", "stability": 0.35},
+  {"id": "say", "who": "S", "text": "Say something! ANYTHING!", "say": "[shouting, cracking] Say something! ANYTHING!", "stability": 0.25},
+  {"id": "ping", "who": "L", "text": "Hi! Sarah is studying FAR right now. So are Jordan and Priya.", "say": "[cheerful, bright] Hi! Sarah is studying FAR right now. So are Jordan and Priya."},
+  {"id": "what", "who": "S", "text": "...There are other people?!", "say": "[stunned, whispering, then rising] ...There are other people?!", "stability": 0.3},
+  {"id": "start", "who": "L", "text": "Yep. Hit start, and they'll see you too.", "say": "[warm, hyped] Yep. Hit start, and they'll see you too."},
+  {"id": "saved", "who": "S", "text": "I'm saved!", "say": "[overjoyed, tearful] I'm SAVED!", "stability": 0.25},
+  {"id": "brand", "who": "L", "text": "Ledger. Study together.", "say": "[proud] Ledger. Study together."},
+  {"id": "cta", "who": "L", "text": "Start free at ledgercpa.app", "say": "Start free at Ledger C P A dot app."}
+ ]
+}
