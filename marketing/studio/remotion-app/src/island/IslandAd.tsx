@@ -218,7 +218,7 @@ export const IslandAd: React.FC<IslandAdProps> = ({ withAudio = true }) => {
                   { x: 540, y: 1590, s: 0.6, shirt: "#2a7fd0", hair: "#6b3a1d", skin: "#c68a5f", name: "Priya", sub: "REG", f: 3 }].map((r) => (
                   <g key={r.name} transform={`translate(${r.x} ${r.y}) scale(${r.s})`}><Raft t={t} shirt={r.shirt} hair={r.hair} skin={r.skin} name={r.name} sub={r.sub} pop={1} flip={r.f} chip={false} /></g>
                 ))}
-                <g transform={`translate(540 ${1000}) scale(${1.02 * book})`}>
+                <g transform={`translate(540 ${1085}) scale(${0.98 * book})`}>
                   <LedgerBook t={t} cheer={t < B.cta - 0.1 ? easeOut(prog(t, B.end + 0.4, 0.4)) : 0} wave={t >= B.cta - 0.1 ? 1 : 0} mouth={mouthFor(tl, "L", t)} />
                 </g>
               </>
