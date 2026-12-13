@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fraunces;src:url(file:///home/user/Ledger/fonts/fraunces-latin-opsz-normal.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:Fraunces;font-style:italic;src:url(file:///home/user/Ledger/fonts/fraunces-latin-opsz-italic.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:'Libre Franklin';src:url(file:///home/user/Ledger/fonts/libre-franklin-latin-wght-normal.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:'Libre Franklin',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;margin:0 0 20px}
+.serif{font-family:Fraunces,Georgia,serif}
+.cream{background:#f6efe6;color:#2a1a10}
+.navy{background:radial-gradient(ellipse 90% 60% at 50% 30%,#2a2252 0%,#130f26 70%);color:#fff}
+.org{background:radial-gradient(ellipse 90% 70% at 50% 55%,#f0834a 0%,#e2551c 45%,#a83000 100%);color:#fff}
+.brand{position:absolute;top:64px;left:72px;font-family:Fraunces,serif;font-style:italic;font-weight:700;font-size:44px;letter-spacing:-.01em}
+.cream .brand{color:#e2551c}.navy .brand,.org .brand{color:#fff}
+.count{position:absolute;top:74px;right:72px;font-size:26px;font-weight:700;letter-spacing:.14em;opacity:.55}
+.h{position:absolute;left:72px;right:72px;font-family:Fraunces,serif;font-weight:700;letter-spacing:-.025em;line-height:1.02}
+.sub{position:absolute;left:72px;right:72px;font-size:36px;line-height:1.38;font-weight:500}
+.dim{opacity:.78}
+.swipe{position:absolute;bottom:56px;right:72px;font-size:28px;font-weight:700;letter-spacing:.04em;opacity:.8}
+/* phone frame */
+.ph{position:absolute;width:420px;height:910px;border-radius:64px;background:#15121c;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 0 3px #2d2838 inset}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:52px;display:block}
+.pill{display:inline-flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:22px 28px;box-shadow:0 6px 24px rgba(60,30,10,.10)}
+.pill b{color:#e2551c;font-size:34px}
+.chip{display:inline-block;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:14px 26px;font-size:30px;font-weight:700;margin:0 10px 14px 0}
+.tag{font-size:19px;font-weight:800;letter-spacing:.08em;background:#e2551c;color:#fff;border-radius:99px;padding:4px 12px;vertical-align:middle;margin-left:8px}
+.masc{position:absolute;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+</style></head><body>
+
+<!-- 1 COVER -->
+<div class="s org" id="s1">
+  <div class="brand">Ledger</div><div class="count">1 / 5</div>
+  <div class="h" style="top:170px;font-size:128px">Studying for the CPA alone?</div>
+  <img class="masc" src="file:///tmp/claude-0/-home-user-Ledger/aa92f700-677c-509a-8b27-e58f4985cf88/scratchpad/ig/mascot-crop.png" style="left:150px;top:540px;width:780px;height:780px">
+  <div class="sub" style="top:475px;font-size:42px;font-weight:700">Meet Ledger. <span class="dim" style="font-weight:500">Swipe →</span></div>
+</div>
+
+<!-- 2 WHAT IT IS -->
+<div class="s cream" id="s2">
+  <div class="brand">Ledger</div><div class="count">2 / 5</div>
+  <div class="h" style="top:170px;font-size:92px">The study tracker that works <span style="color:#e2551c;font-style:italic">alongside</span> your review course.</div>
+  <div class="sub dim" style="top:600px;font-size:34px">Keep using Becker, UWorld, Ninja, Roger, whatever you already use. Ledger is the layer that helps you actually stick with it.</div>
+  <div style="position:absolute;left:72px;right:72px;top:830px;display:grid;grid-template-columns:1fr 1fr;gap:22px">
+    <div class="pill"><div><b>Consistent</b><div style="font-size:26px;opacity:.75;margin-top:4px">Daily streaks, rest days built in</div></div></div>
+    <div class="pill"><div><b>Disciplined</b><div style="font-size:26px;opacity:.75;margin-top:4px">A study timer that keeps going</div></div></div>
+    <div class="pill"><div><b>Accountable</b><div style="font-size:26px;opacity:.75;margin-top:4px">To yourself and your friends</div></div></div>
+    <div class="pill"><div><b>Confident</b><div style="font-size:26px;opacity:.75;margin-top:4px">See every hour you've put in</div></div></div>
+  </div>
+  <div class="swipe">Swipe →</div>
+</div>
+
+<!-- 3 FRIENDS -->
+<div class="s navy" id="s3">
+  <div class="brand">Ledger</div><div class="count">3 / 5</div>
+  <div class="h" style="top:150px;font-size:86px">See your friends studying. <span style="color:#ffb27a;font-style:italic">Let them see you.</span></div>
+  <div class="ph" style="left:100px;top:500px;transform:rotate(-5deg)"><img src="file:///tmp/claude-0/-home-user-Ledger/aa92f700-677c-509a-8b27-e58f4985cf88/scratchpad/ig/../cap/out/shots/02-today-streak-rooms.png"></div>
+  <div class="ph" style="left:560px;top:570px;transform:rotate(4deg)"><img src="file:///tmp/claude-0/-home-user-Ledger/aa92f700-677c-509a-8b27-e58f4985cf88/scratchpad/ig/../cap/out/shots/15-study-room.png"></div>
+  <div class="sub" style="top:380px;left:72px;font-size:32px;font-weight:700;opacity:.9">Live study rooms · friend feed · nudges</div>
+  <div class="swipe" style="background:#130f26;padding:8px 16px;border-radius:14px;bottom:40px">Swipe →</div>
+</div>
+
+<!-- 4 READINESS + PLAN -->
+<div class="s cream" id="s4">
+  <div class="brand">Ledger</div><div class="count">4 / 5</div>
+  <div class="h" style="top:150px;font-size:92px">Know if you're <span style="color:#e2551c;font-style:italic">ready</span>, or just busy.</div>
+  <div class="ph" style="left:90px;top:490px;transform:rotate(-4deg)"><img src="file:///tmp/claude-0/-home-user-Ledger/aa92f700-677c-509a-8b27-e58f4985cf88/scratchpad/ig/../cap/out/shots/06-readiness-score.png"></div>
+  <div class="ph" style="left:570px;top:560px;transform:rotate(5deg)"><img src="file:///tmp/claude-0/-home-user-Ledger/aa92f700-677c-509a-8b27-e58f4985cf88/scratchpad/ig/../cap/out/shots/12-study-plan-calendar.png"></div>
+  <div class="sub" style="top:370px;left:72px;font-size:32px;font-weight:700">Readiness Score · day-by-day study plan <span class="tag">PRO</span></div>
+  <div class="swipe" style="background:#f6efe6;padding:8px 16px;border-radius:14px;bottom:40px;color:#2a1a10">Swipe →</div>
+</div>
+
+<!-- 5 CTA -->
+<div class="s org" id="s5">
+  <div class="brand">Ledger</div><div class="count">5 / 5</div>
+  <div class="h" style="top:170px;font-size:118px">Study together.</div>
+  <img class="masc" src="file:///tmp/claude-0/-home-user-Ledger/aa92f700-677c-509a-8b27-e58f4985cf88/scratchpad/ig/mascot-crop.png" style="left:240px;top:290px;width:600px;height:600px">
+  <div style="position:absolute;left:72px;right:72px;top:880px">
+    <span class="chip">Streaks</span><span class="chip">Private clubs</span><span class="chip">Study rooms</span><span class="chip">Practice questions</span><span class="chip">Ask Ledger</span><span class="chip">Study plan</span>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;bottom:80px;background:#fff;color:#e2551c;border-radius:30px;padding:34px 40px;text-align:center;box-shadow:0 16px 50px rgba(0,0,0,.25)">
+    <div style="font-size:54px;font-weight:800;letter-spacing:-.01em">Start free → ledgercpa.app</div>
+    <div style="font-size:28px;color:#6a5244;margin-top:8px;font-weight:600">Free plan, no card needed</div>
+  </div>
+</div>
+</body></html>

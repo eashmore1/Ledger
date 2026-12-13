@@ -14,6 +14,6 @@ const chromiumOptions = { gl: "swangle" };
 const composition = await selectComposition({ serveUrl, id: comp, browserExecutable, chromiumOptions, inputProps: {} });
 for (const t of ts.split(",").map(Number)) {
   const frame = Math.min(composition.durationInFrames - 1, Math.round(t * 30));
-  await renderStill({ serveUrl, composition, frame, output: `${out}-${String(frame).padStart(4, "0")}.jpg`, imageFormat: "jpeg", jpegQuality: 80, browserExecutable, chromiumOptions, scale: 0.4 });
+  await renderStill({ serveUrl, composition, frame, output: `${out}-${String(frame).padStart(4, "0")}.jpg`, imageFormat: "jpeg", jpegQuality: 80, browserExecutable, chromiumOptions, scale: Number(process.env.STILL_SCALE || 0.4) });
   console.log("still", frame);
 }
