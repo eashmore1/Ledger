@@ -17,7 +17,7 @@ export const islandBeats = (tl: Timeline) => {
   return {
     hookEnd: L.coco.start - 0.05,
     coco: L.coco.start, say: L.say.start, slam: wordAt(tl, "say", /^anything/i) - 0.05,
-    wave: 8.55, ping: L.ping.start, room: L.ping.start + 2.75, what: L.what.start, start: L.start.start,
+    wave: L.ping.start - 0.85, ping: L.ping.start, room: L.ping.start + 2.75, what: L.what.start, start: L.start.start,
     press: wordAt(tl, "start", /^start/i), saved: L.saved.start, end: L.brand.start, cta: L.cta.start, D: tl.duration,
   };
 };

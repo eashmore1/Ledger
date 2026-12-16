@@ -28,7 +28,7 @@ def word_at(line, rx, nth=0):
 
 
 B = dict(
-    coco=L["coco"]["start"], say=L["say"]["start"], slam=word_at("say", r"^anything") - 0.05, wave=8.55, ping=L["ping"]["start"],
+    coco=L["coco"]["start"], say=L["say"]["start"], slam=word_at("say", r"^anything") - 0.05, wave=L["ping"]["start"] - 0.85, ping=L["ping"]["start"],
     room=L["ping"]["start"] + 2.75, what=L["what"]["start"], start=L["start"]["start"], press=word_at("start", r"^start"),
     saved=L["saved"]["start"], end=L["brand"]["start"], cta=L["cta"]["start"],
 )
