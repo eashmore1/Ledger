@@ -4,6 +4,11 @@ import { StoryAd, StoryAdProps, storyDuration } from "./ledger3d/StoryAd";
 import { HusAd, HusAdProps, husDuration } from "./ledger3d/HusAd";
 import { ScrollAd, ScrollAdProps, scrollDuration } from "./ledger3d/ScrollAd";
 import { SlapAd, SlapAdProps, slapDuration } from "./ledger3d/SlapAd";
+import { StoryBlockyAd, StoryBlockyAdProps, storyBlockyDuration } from "./blocky/StoryBlockyAd";
+import { ScrollBlockyAd, ScrollBlockyAdProps, scrollBlockyDuration } from "./blocky/ScrollBlockyAd";
+import { SlapBlockyAd, SlapBlockyAdProps, slapBlockyDuration } from "./blocky/SlapBlockyAd";
+import { LedgerBlockyAd, LedgerBlockyAdProps, ledgerBlockyDuration } from "./blocky/LedgerBlockyAd";
+import { IslandBlockyAd, IslandBlockyAdProps, islandBlockyDuration } from "./blocky/IslandBlockyAd";
 import { IslandAd, IslandAdProps, islandDuration } from "./island/IslandAd";
 import { HussAd, HussAdProps, hussDuration } from "./ledger3d/HussAd";
 
@@ -35,6 +40,25 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="LedgerSlap-A" component={SlapAd} fps={FPS} width={1080} height={1920} durationInFrames={930}
       defaultProps={{ variant: "A", withAudio: true } as SlapAdProps}
       calculateMetadata={({ props }: { props: SlapAdProps }) => ({ durationInFrames: slapDuration(props.variant, FPS) })} />
+    {(["A", "B", "C"] as const).map((v) => (
+      <Composition key={`sb${v}`} id={`LedgerStoryBlocky-${v}`} component={StoryBlockyAd} fps={FPS} width={1080} height={1920} durationInFrames={840}
+        defaultProps={{ variant: v, withAudio: true } as StoryBlockyAdProps}
+        calculateMetadata={({ props }: { props: StoryBlockyAdProps }) => ({ durationInFrames: storyBlockyDuration(props.variant, FPS) })} />
+    ))}
+    <Composition id="LedgerScrollBlocky-A" component={ScrollBlockyAd} fps={FPS} width={1080} height={1920} durationInFrames={690}
+      defaultProps={{ variant: "A", withAudio: true } as ScrollBlockyAdProps}
+      calculateMetadata={({ props }: { props: ScrollBlockyAdProps }) => ({ durationInFrames: scrollBlockyDuration(props.variant, FPS) })} />
+    <Composition id="LedgerSlapBlocky-A" component={SlapBlockyAd} fps={FPS} width={1080} height={1920} durationInFrames={930}
+      defaultProps={{ variant: "A", withAudio: true } as SlapBlockyAdProps}
+      calculateMetadata={({ props }: { props: SlapBlockyAdProps }) => ({ durationInFrames: slapBlockyDuration(props.variant, FPS) })} />
+    {(["A", "B", "C"] as const).map((v) => (
+      <Composition key={`lb${v}`} id={`LedgerBlocky-${v}`} component={LedgerBlockyAd} fps={FPS} width={1080} height={1920} durationInFrames={900}
+        defaultProps={{ variant: v, withAudio: true } as LedgerBlockyAdProps}
+        calculateMetadata={({ props }: { props: LedgerBlockyAdProps }) => ({ durationInFrames: ledgerBlockyDuration(props.variant, FPS) })} />
+    ))}
+    <Composition id="LedgerIslandBlocky-A" component={IslandBlockyAd} fps={FPS} width={1080} height={1920} durationInFrames={800}
+      defaultProps={{ withAudio: true } as IslandBlockyAdProps}
+      calculateMetadata={() => ({ durationInFrames: islandBlockyDuration(FPS) })} />
     <Composition id="LedgerIsland-A" component={IslandAd} fps={FPS} width={1080} height={1920} durationInFrames={800}
       defaultProps={{ withAudio: true } as IslandAdProps}
       calculateMetadata={() => ({ durationInFrames: islandDuration(FPS) })} />

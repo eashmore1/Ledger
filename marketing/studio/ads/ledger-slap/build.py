@@ -40,12 +40,12 @@ def main():
         run([PY, os.path.join(STUDIO, "scripts", "mouth_sync.py"), vo, "--out", os.path.join(APP, "public", "ledger-slap", f"mouth-{v}.json")])
         run([PY, os.path.join(HERE, "mix.py"), v], env={**os.environ, "REPORT": "1"})
 
-        raw = os.path.join(APP, "out", f"ledger-slap-{v}.raw.mp4")
-        run(["npx", "remotion", "render", f"LedgerSlap-{v}", raw, f"--concurrency={a.concurrency}",
+        raw = os.path.join(APP, "out", f"ledger-slap-{v}{os.environ.get('OUT_SUFFIX', '')}.raw.mp4")
+        run(["npx", "remotion", "render", os.environ.get("COMP_TMPL", "LedgerSlap-{v}").format(v=v), raw, f"--concurrency={a.concurrency}",
              "--codec=h264", "--crf=19", "--audio-codec=aac", "--audio-bitrate=256k"], cwd=APP)
 
         # Master: exact -14 LUFS / -1 dBTP (two-pass loudnorm), faststart for upload.
-        final = os.path.join(STUDIO, "output", f"ledger-slap-{v}.mp4")
+        final = os.path.join(STUDIO, "output", f"ledger-slap-{v}{os.environ.get('OUT_SUFFIX', '')}.mp4")
         probe = subprocess.run(["ffmpeg", "-hide_banner", "-i", raw, "-af", "loudnorm=I=-14:TP=-1:LRA=9:print_format=json", "-f", "null", "-"],
                                capture_output=True, text=True).stderr
         j = probe[probe.rindex("{"):probe.rindex("}") + 1]
